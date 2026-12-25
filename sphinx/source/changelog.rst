@@ -101,6 +101,11 @@ Studio Code support.
 Fixes
 -----
 
+:func:`FileSaveName` returns the save name with square-bracket interpolations removed, so the save and load screens
+show a save name that contains square brackets without the bracketed text, instead of interpolating it, which raised
+an error when the brackets did not name a variable. The save and load screens of new games also show the save name
+with ``substitute False``, so it is not translated there. See :ref:`incompatible-8.6.3`.
+
 Movies whose resolution changes partway through, as some VP8 and VP9 files do, play correctly, instead of showing
 corrupted frames or crashing. This affected movies shown with a mask, and movies not stored with 4:2:0 chroma
 subsampling.
@@ -151,6 +156,14 @@ current contents of the layer, instead of raising an AttributeError.
 
 On the web, games with many script files load faster. While loading, Ren'Py yields to the browser at most about once
 every 15 milliseconds, instead of up to twice for every script file.
+
+On the web, pinching a touchscreen zooms the page containing the game, and dragging with two fingers pans it,
+instead of the browser ignoring the gesture.
+
+A touch that the system cancels, such as one a web browser takes over to zoom the page, is not treated as a click,
+instead of activating the button under the finger or advancing dialogue. To detect this, the ``FINGERCANCELED``
+event is enabled by default, so the event methods of creator-defined displayables receive it. See
+:doc:`pygame_events`.
 
 :func:`renpy.invoke_in_new_context` restores dynamic variables when the function returns, instead of leaking them
 into the calling context, which could leave history recording off or overlays hidden after a yes/no prompt.
