@@ -102,9 +102,10 @@ Fixes
 -----
 
 :func:`FileSaveName` returns the save name with square-bracket interpolations removed, so the save and load screens
-show a save name that contains square brackets without the bracketed text, instead of interpolating it, which raised
-an error when the brackets did not name a variable. The save and load screens of new games also show the save name
-with ``substitute False``, so it is not translated there. See :ref:`incompatible-8.6.3`.
+of existing games show a save name that contains square brackets without the bracketed text, instead of interpolating
+it, which raised an error when the brackets did not name a variable. The save and load screens of new games call it with
+``brackets=True`` and show the result with ``substitute False``, so the whole save name is shown, and it is not
+translated there. See :ref:`incompatible-8.6.3`.
 
 Movies whose resolution changes partway through, as some VP8 and VP9 files do, play correctly, instead of showing
 corrupted frames or crashing. This affected movies shown with a mask, and movies not stored with 4:2:0 chroma
@@ -124,6 +125,9 @@ Fixed a crash that occasionally occured while stopping a movie.
 
 On the web, an audio file that can't be opened plays nothing, instead of freezing the browser tab. This affected
 browsers that use the wasm decoder (see :var:`config.webaudio_required_types`), such as Safari.
+
+On Android, a game that goes to the background releases the audio device, instead of keeping it open, which prevented
+the phone or tablet from sleeping and drained the battery.
 
 :func:`im.Blur` correctly blurs small images, and images cropped with :func:`im.Crop`, instead of reading and
 writing memory outside the image, which could crash the game or blur the wrong pixels. Very large blur radii are
