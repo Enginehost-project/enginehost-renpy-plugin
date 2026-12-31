@@ -113,8 +113,10 @@ init -1500 python in build:
         ( "lib/py2-*/", None),
         ( "lib/python3.9/", None),
         ( "lib/python3.11/", None),
+        ( "lib/python3.12/", None),
         ( "lib/py*-windows-*/libpython3.9.dll", None),
         ( "lib/py*-windows-*/libpython3.11.dll", None),
+        ( "lib/py*-windows-*/libpython3.12.dll", None),
 
         # Windows patterns.
         ( "lib/py*-windows-i686/**", "windows_i686"),
@@ -561,6 +563,9 @@ init -1500 python in build:
         if "_ssl" not in sys.modules:
             excludes.extend([
                 ( "lib/**/_ssl.*", None),
+
+                # The OpenSSL TLS library, which only _ssl uses. (hashlib uses libcrypto.)
+                ( "lib/**/libssl*", None),
             ])
 
         if game_only_update:
