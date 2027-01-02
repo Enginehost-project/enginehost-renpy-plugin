@@ -90,6 +90,12 @@ failing with an AttributeError when the script is compiled. Constants imported f
 :func:`renpy.load_string` and the console report a syntax error in the Python of the script they are given, and
 load nothing, instead of failing when that Python is run.
 
+The new ``renpy.pygame.dialogs`` module shows the operating system's own dialogs. Its ``open_file``, ``save_file``,
+and ``open_folder`` functions show a file chooser, either waiting for the result or calling a function once the
+user has chosen, and its ``message_box`` function shows a message with a choice of buttons. File dialogs are
+available on Windows, macOS, and Linux. The launcher uses this to choose the projects and Xcode projects
+directories. On Linux, this needs an XDG desktop portal that provides a file chooser, or the ``zenity`` program.
+
 .. _renpy-8.6.3:
 
 8.6.3
